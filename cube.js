@@ -1,8 +1,4 @@
-TRANSLATE_Z = 1
-TRANSLATE_Y = 0
-TRANSLATE_X = 0
-
-const vs = [
+const vsCube = [
   {x: -0.25, y:  0.25, z:  0.25},
   {x:  0.25, y:  0.25, z:  0.25},
   {x:  0.25, y: -0.25, z:  0.25},
@@ -14,7 +10,7 @@ const vs = [
   {x: -0.25, y: -0.25, z: -0.25},
 ]
 
-const fs = [
+const fsCube = [
   [0, 1, 2, 3],
   [4, 5, 6, 7],
   [0, 4],

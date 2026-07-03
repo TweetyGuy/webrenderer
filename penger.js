@@ -1,9 +1,5 @@
-TRANSLATE_Z = 1
-TRANSLATE_Y = 0
-TRANSLATE_X = 0
-
 // Model taken from https://github.com/Max-Kawula/penger-obj
-const vs = [
+const vsPenger = [
     {x: -0.086914, y: 0.277547, z: 0.400041},
     {x: -0.069555, y: 0.329698, z: 0.376422},
     {x: -0.125429, y: 0.305056, z: 0.175577},
@@ -329,7 +325,7 @@ const vs = [
     {x: 0.322171, y: -0.510414, z: 0.081591},
     {x: 0.322171, y: -0.244774, z: 0.081591},
 ]
-const fs = [
+const fsPenger = [
     [22, 2, 10],
     [21, 1, 24],
     [7, 23, 14],

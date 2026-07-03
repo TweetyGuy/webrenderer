@@ -32,7 +32,7 @@ function project({x, y, z}) {
 }
 
 function point({x, y}) {
-  const s = 20;
+  const s = 10;
 
   ctx.fillStyle = FOREGROUND
   ctx.fillRect(x - (s/2), y - (s/2), s, s);
@@ -84,13 +84,51 @@ function translateX({x, y, z}, dx) {
 }
 
 angle = 0;
+showVerts = false;
+function displayPoints() {
+  showVerts = !showVerts;
+}
+
+vs = vsCube;
+fs = fsCube;
+TRANSLATE_Z = 1
+TRANSLATE_Y = 0
+TRANSLATE_X = 0
+
+function showCube() {
+  vs = vsCube;
+  fs = fsCube;
+  TRANSLATE_Z = 1
+  TRANSLATE_Y = 0
+  TRANSLATE_X = 0
+}
+
+function showPenger() {
+  vs = vsPenger;
+  fs = fsPenger;
+  TRANSLATE_Z = 1
+  TRANSLATE_Y = 0
+  TRANSLATE_X = 0
+}
+
+function showChicken() {
+  vs = vsChicken;
+  fs = fsChicken;
+  TRANSLATE_Z = 250
+  TRANSLATE_Y = -150
+  TRANSLATE_X = 0
+}
+
+
 function render() {
   const dt = 1/FPS;
   clear();
   angle += Math.PI * dt;
-  // for (v of vs) {
-  //   point(screen(project(translateY(translateZ(rotateXZ(v, angle), TRANSLATE_Z), TRANSLATE_Y))))
-  // }
+  if (showVerts) {
+    for (v of vs) {
+      point(screen(project(translateY(translateZ(rotateXZ(v, angle), TRANSLATE_Z), TRANSLATE_Y))))
+    }
+  }
 
   for (f of fs) {
     for (let i = 0; i < f.length; i++)
